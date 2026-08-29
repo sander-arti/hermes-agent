@@ -2992,10 +2992,8 @@ class MCPServerTask:
             # os.kill probe below only runs when psutil is unavailable.
             import psutil
 
-            if not psutil.pid_exists(pid):
-                continue  # this one is dead
-            return True  # alive (signal permission irrelevant for liveness)
-            return False  # at least one child alive
+            if psutil.pid_exists(pid):
+                return False  # at least one child alive
         return True
 
     async def _watch_stdio_children(self) -> None:
